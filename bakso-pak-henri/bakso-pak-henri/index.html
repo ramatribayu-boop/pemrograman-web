@@ -29,23 +29,21 @@
         <div class="logo" style="padding:0"><img src="images/logo.png" alt="Bakso Pak Henri" style="height:48px"></div>
       </div>
       <div class="top">
-        <label class="search">
-          <span>🔍</span>
-          <input id="q" placeholder="Cari makanan..." oninput="renderMenu()" />
-        </label>
-        <div class="bellwrap">
-          <div
-            class="ib"
-            role="button"
-            aria-label="Notifikasi"
-            onclick="toggleNotif()"
-          >
-            🔔<span class="bdot" id="bdot"></span>
-          </div>
-          <div class="notif" id="notif"></div>
-        </div>
-        <div class="ib" style="cursor: pointer" onclick="go('profil')">👤</div>
-      </div>
+  <label class="search">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+    <input id="q" placeholder="Cari makanan..." oninput="renderMenu()">
+  </label>
+  <div class="bellwrap">
+    <div class="ib" role="button" aria-label="Notifikasi" onclick="toggleNotif()">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+      <span class="bdot" id="bdot"></span>
+    </div>
+    <div class="notif" id="notif"></div>
+  </div>
+  <div class="ib" role="button" aria-label="Profil" style="cursor:pointer" onclick="go('profil')">
+    <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>
+  </div>
+</div>
 
       <section class="view on" id="v-dasbor">
         <div class="mobloc box" style="padding: 14px 18px; display: none">
@@ -101,7 +99,7 @@
               href="https://maps.app.goo.gl/nFY5WGKzrZKcmphx5"
               target="_blank"
               rel="noopener"
-              >📍 Buka di Google Maps</a
+              ><svg class="ic pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Buka di Google Maps</a
             >
           </p>
         </div>
@@ -166,7 +164,7 @@
       <div class="prof">
         <div class="av"><img src="images/Logo.png" alt="Henri" /></div>
         <b style="font-size: 18px">Bakso Pak Henri</b>
-        <div class="loc">📍 Jl.Dr.Mansyur</div>
+        <div class="loc"><svg class="ic pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Jl.Dr.Mansyur</div>
         <div class="status"></div>
       </div>
       <h2>Pesanan Terkini</h2>

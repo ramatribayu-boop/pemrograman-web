@@ -1014,3 +1014,489 @@ h2 {
     filter: invert(1) hue-rotate(180deg);
   }
 }
+
+/* ===== LATAR AURORA ===== */
+@keyframes aurora {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-4%, 3%, 0) scale(1.08) rotate(3deg);
+  }
+  100% {
+    transform: translate3d(3%, -4%, 0) scale(1.15) rotate(-3deg);
+  }
+}
+body {
+  background: var(--bg);
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  z-index: -2;
+  pointer-events: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+  background:
+    radial-gradient(
+      40% 35% at 78% 18%,
+      rgba(239, 43, 43, 0.3),
+      transparent 70%
+    ),
+    radial-gradient(
+      38% 34% at 18% 82%,
+      rgba(245, 197, 66, 0.22),
+      transparent 70%
+    ),
+    radial-gradient(
+      30% 28% at 55% 55%,
+      rgba(255, 120, 40, 0.12),
+      transparent 70%
+    );
+  animation: aurora 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+/* ===== LATAR SKETSA MAKANAN ===== */
+body::after {
+  background:
+    radial-gradient(
+      420px circle at var(--mx, 70%) var(--my, 20%),
+      rgba(245, 197, 66, 0.1),
+      transparent 70%
+    ),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .06 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+html::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.3;
+  background: url(images/pattern-gold.svg) 0 0/320px 320px;
+  -webkit-mask-image: linear-gradient(180deg, #000 40%, rgba(0, 0, 0, 0.35));
+  mask-image: linear-gradient(180deg, #000 40%, rgba(0, 0, 0, 0.35));
+}
+
+@media (max-width: 820px) {
+  html::after {
+    background-size: 240px 240px;
+  }
+}
+
+:root[data-theme="light"]::after {
+  background-image: url(images/pattern-dark.svg);
+  opacity: 0.16;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"])::after {
+    background-image: url(images/pattern-dark.svg);
+    opacity: 0.16;
+  }
+}
+
+/* ===== KACA BURAM ===== */
+.box,
+.st,
+.mobloc {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.07),
+      rgba(255, 255, 255, 0.02)
+    ),
+    color-mix(in srgb, var(--panel) 72%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+.sheet,
+.notif {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(255, 255, 255, 0.07),
+      rgba(255, 255, 255, 0.02)
+    ),
+    color-mix(in srgb, var(--panel) 92%, transparent);
+  backdrop-filter: blur(16px) saturate(140%);
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+}
+
+/* ===== BORDER PROFIL BERPUTAR ===== */
+@property --ang {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+@keyframes spin {
+  to {
+    --ang: 360deg;
+  }
+}
+.prof {
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(var(--panel), var(--panel)) padding-box,
+    conic-gradient(from var(--ang), var(--ac), var(--gold), var(--ac))
+      border-box;
+  animation: spin 6s linear infinite;
+}
+
+/* ===== ANIMASI MUNCUL ===== */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.item,
+.box,
+.st,
+.rc {
+  animation: rise 0.5s ease backwards;
+}
+.item:nth-child(even),
+.st:nth-child(2) {
+  animation-delay: 0.08s;
+}
+.st:nth-child(3) {
+  animation-delay: 0.16s;
+}
+
+/* ===== ANGKA STATISTIK DAN TOMBOL ===== */
+.st b {
+  background: linear-gradient(90deg, var(--tx), var(--gold));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.btn {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+@media (hover: hover) {
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(239, 43, 43, 0.45);
+  }
+}
+
+/* ===== HEMAT GERAK ===== */
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  .prof,
+  .item,
+  .box,
+  .st,
+  .rc {
+    animation: none;
+  }
+}
+
+/* ===== UMUM ===== */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(245, 197, 66, 0.5) transparent;
+}
+::selection {
+  background: var(--gold);
+  color: #111;
+}
+.ib {
+  transition: border-color 0.25s ease;
+}
+.ib:hover {
+  border-color: var(--gold);
+}
+
+/* ===== BAR SAMPING DAN ATAS ===== */
+.side {
+  background:
+    linear-gradient(180deg, rgba(245, 197, 66, 0.08), transparent 45%),
+    var(--panel);
+  border-right: 1px solid rgba(245, 197, 66, 0.2);
+}
+.right {
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  backdrop-filter: blur(10px);
+  border-left: 1px solid rgba(245, 197, 66, 0.2);
+}
+.top {
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  backdrop-filter: blur(10px);
+}
+.search {
+  background: color-mix(in srgb, var(--panel) 70%, transparent);
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.search:focus-within {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(245, 197, 66, 0.2);
+}
+.bot {
+  background: color-mix(in srgb, var(--panel) 85%, transparent);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(245, 197, 66, 0.25);
+}
+
+/* ===== JUDUL ===== */
+.view > h2::after,
+.mobrec > h2::after,
+.right > h2::after {
+  content: "";
+  display: block;
+  width: 44px;
+  height: 3px;
+  border-radius: 3px;
+  margin-top: 6px;
+  background: linear-gradient(90deg, var(--ac), var(--gold));
+}
+
+/* ===== KARTU DAN KOTAK ===== */
+.st {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.06), transparent),
+    var(--panel);
+}
+.st::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--ac), var(--gold));
+}
+.prof {
+  background: linear-gradient(
+    160deg,
+    rgba(245, 197, 66, 0.14),
+    transparent 60%
+  );
+  border-color: rgba(245, 197, 66, 0.55);
+}
+.box {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.05), transparent),
+    var(--panel);
+  border-color: rgba(245, 197, 66, 0.2);
+}
+.item {
+  border: 1px solid rgba(245, 197, 66, 0.35);
+}
+.chip {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* ===== BERANDA ===== */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+.hero::after {
+  content: "🍜";
+  position: absolute;
+  right: 18px;
+  bottom: -16px;
+  font-size: 120px;
+  opacity: 0.18;
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+/* ===== TOMBOL, JENDELA, NOTIFIKASI ===== */
+.btn {
+  background: linear-gradient(135deg, #ef2b2b, #c01818);
+  box-shadow: 0 6px 16px rgba(239, 43, 43, 0.3);
+}
+.btn.ghost {
+  background: none;
+  box-shadow: none;
+}
+.modal {
+  backdrop-filter: blur(4px);
+}
+.sheet {
+  background:
+    linear-gradient(160deg, rgba(245, 197, 66, 0.1), transparent 50%),
+    var(--panel);
+  border-color: rgba(245, 197, 66, 0.35);
+}
+.notif {
+  border-color: rgba(245, 197, 66, 0.35);
+}
+
+:root[data-theme="light"] .chip:not(.on) {
+  border-color: #a1a1aa;
+}
+:root[data-theme="light"] .chip:not(.on):hover {
+  border-color: var(--gold);
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .chip:not(.on) {
+    border-color: #a1a1aa;
+  }
+  :root:not([data-theme="dark"]) .chip:not(.on):hover {
+    border-color: var(--gold);
+  }
+}
+
+.ic {
+  width: 22px;
+  height: 22px;
+  flex: none;
+}
+.search .ic {
+  width: 20px;
+  height: 20px;
+  color: #d9971a;
+}
+.ib {
+  color: var(--tx);
+  transition:
+    color 0.25s,
+    border-color 0.25s;
+}
+
+@keyframes ring {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(14deg);
+  }
+  40% {
+    transform: rotate(-12deg);
+  }
+  60% {
+    transform: rotate(8deg);
+  }
+  80% {
+    transform: rotate(-5deg);
+  }
+}
+@media (hover: hover) {
+  .ib:hover {
+    color: #d9971a;
+    border-color: #d9971a;
+  }
+  .bellwrap .ib:hover .ic {
+    animation: ring 0.6s ease;
+  }
+}
+.nav .i .ic {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+.bot .i .ic {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+.pin {
+  width: 18px;
+  height: 18px;
+  vertical-align: -3px;
+  color: #d9971a;
+}
+.loc .pin {
+  flex: none;
+  color: var(--ac);
+}
+.btn .pin {
+  color: #fff;
+  margin-right: 4px;
+}
+
+/* ===== LABEL STATUS (MODE TERANG) ===== */
+:root[data-theme="light"] .row .tag {
+  background: #fef3c7;
+  color: #a16207;
+}
+:root[data-theme="light"] .row .tag.Dikirim {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+:root[data-theme="light"] .row .tag.Selesai {
+  background: #dcfce7;
+  color: #15803d;
+}
+:root[data-theme="light"] .row .tag.Terjadwal {
+  background: #ede9fe;
+  color: #6d28d9;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .row .tag {
+    background: #fef3c7;
+    color: #a16207;
+  }
+  :root:not([data-theme="dark"]) .row .tag.Dikirim {
+    background: #dbeafe;
+    color: #1d4ed8;
+  }
+  :root:not([data-theme="dark"]) .row .tag.Selesai {
+    background: #dcfce7;
+    color: #15803d;
+  }
+  :root:not([data-theme="dark"]) .row .tag.Terjadwal {
+    background: #ede9fe;
+    color: #6d28d9;
+  }
+}
+/* ===== STATUS BUKA/TUTUP (MODE TERANG) ===== */
+:root[data-theme="light"] .status.buka {
+  background: #dcfce7;
+  color: #15803d;
+}
+:root[data-theme="light"] .status.tutup {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) .status.buka {
+    background: #dcfce7;
+    color: #15803d;
+  }
+  :root:not([data-theme="dark"]) .status.tutup {
+    background: #fee2e2;
+    color: #b91c1c;
+  }
+}
+.pay .i .ic {
+  display: block;
+  width: 24px;
+  height: 24px;
+  color: #d9971a;
+}
+.qr {
+  height: auto;
+  border: 1px solid var(--line);
+  background: #fff;
+  padding: 12px;
+  border-radius: 16px;
+}
+.qr img {
+  display: block;
+  width: 100%;
+  max-width: 260px;
+  margin: 0 auto;
+  border-radius: 8px;
+}

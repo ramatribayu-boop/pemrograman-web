@@ -12,11 +12,11 @@ var IMG = {
   1: "images/mie-ayam.jpg",
   2: "images/mie-ayam-bakso.jpg",
   3: "images/mie-bakso.jpg",
-  4: "images/siomay.jpg",
+  4: "images/siomay-cuy.jpg",
   5: "images/bakso-urat.jpg",
-  6: "images/pangsit-goreng.jpg",
-  7: "images/es-teh-manis.jpg",
-  8: "images/es-jeruk.jpg",
+  6: "images/pangsit.PNG",
+  7: "images/minum-es-teh-manis.jpg",
+  8: "images/es-segar-jeruk.jpg",
 };
 var E = function (m) {
   return '<img alt="' + m.n + '" src="' + IMG[m.id] + '">';
@@ -24,7 +24,11 @@ var E = function (m) {
 var NAV = [
   ["dasbor", "▦", "Dasbor"],
   ["beranda", "⌂", "Beranda"],
-  ["profil", "👤", "Profil"],
+  [
+    "profil",
+    '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',
+    "Profil",
+  ],
   ["pengaturan", "⚙", "Pengaturan"],
   ["pesanan", "🛍", "Pesanan"],
 ];
@@ -184,9 +188,7 @@ function pad(n) {
   return ("0" + n).slice(-2);
 }
 function dstr(d) {
-  return (
-    d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate())
-  );
+  return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
 }
 function todayStr() {
   return dstr(new Date());
@@ -239,7 +241,10 @@ function setTotalQty(v) {
     var q =
       i == ks.length - 1
         ? left
-        : Math.max(1, Math.min(left - (ks.length - 1 - i), Math.round(cart[k] * f)));
+        : Math.max(
+            1,
+            Math.min(left - (ks.length - 1 - i), Math.round(cart[k] * f)),
+          );
     cart[k] = q;
     left -= q;
   });
@@ -323,7 +328,12 @@ function renderCart() {
       ? '<div class="sub"><span>Ongkir</span><span>' + rp(fee) + "</span></div>"
       : "");
   document.getElementById("cart").innerHTML =
-    h + opt + ad + wh + bk + rows +
+    h +
+    opt +
+    ad +
+    wh +
+    bk +
+    rows +
     '<div class="tot"><span>Total</span><span>' +
     rp(sub + fee) +
     '</span></div><button class="btn" onclick="checkout()">Pesan Sekarang</button>';
@@ -336,10 +346,30 @@ function renderCart() {
 }
 
 var pay = "tunai";
+var SV =
+  'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"';
 var PAY = {
-  tunai: ["💵", "Tunai", "Bayar saat pesanan diambil / diterima"],
-  qris: ["📱", "QRIS", "Scan kode QR untuk membayar"],
-  transfer: ["🏦", "Transfer Bank", "BCA 1234567890 a.n. Henri"],
+  tunai: [
+    '<svg class="ic" viewBox="0 0 24 24" ' +
+      SV +
+      '><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 12h.01M18 12h.01"/></svg>',
+    "Tunai",
+    "Bayar saat pesanan diambil / diterima",
+  ],
+  qris: [
+    '<svg class="ic" viewBox="0 0 24 24" ' +
+      SV +
+      '><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4"/></svg>',
+    "QRIS",
+    "Scan kode QR untuk membayar",
+  ],
+  transfer: [
+    '<svg class="ic" viewBox="0 0 24 24" ' +
+      SV +
+      '><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-7 10 7"/></svg>',
+    "Transfer Bank",
+    "BCA 1234567890 a.n. Henri",
+  ],
 };
 function orderTotal() {
   var ks = Object.keys(cart);
@@ -398,7 +428,9 @@ function openPay() {
   });
   h +=
     "</div>" +
-    (pay == "qris" ? '<div class="qr">Tempel gambar QRIS di sini</div>' : "") +
+    (pay == "qris"
+      ? '<div class="qr"><img src="images/qris.png" alt="QRIS Bakso Pak Henri"></div>'
+      : "") +
     '<button class="btn" onclick="confirmOrder()">Konfirmasi Pesanan</button><button class="btn ghost" onclick="closePay()">Batal</button></div>';
   o.innerHTML = h;
   o.classList.add("show");
@@ -473,7 +505,9 @@ function renderNotif() {
   }
   var h =
     '<div class="nh"><b>Notifikasi</b>' +
-    (notifs.length ? '<button onclick="clearNotif()">Hapus semua</button>' : "") +
+    (notifs.length
+      ? '<button onclick="clearNotif()">Hapus semua</button>'
+      : "") +
     "</div>";
   h += notifs.length
     ? notifs
@@ -537,23 +571,43 @@ function notifyOrder(id, md, book) {
     );
     return;
   }
-  addNotif("✅", "Pesanan berhasil dibuat", "Pesanan #" + id + " sudah kami terima.");
+  addNotif(
+    "✅",
+    "Pesanan berhasil dibuat",
+    "Pesanan #" + id + " sudah kami terima.",
+  );
   setTimeout(function () {
-    addNotif("🍳", "Pesanan sedang diproses", "Pesanan #" + id + " sedang disiapkan.");
+    addNotif(
+      "🍳",
+      "Pesanan sedang diproses",
+      "Pesanan #" + id + " sedang disiapkan.",
+    );
   }, NSTEP);
   if (md == "antar") {
     setTimeout(function () {
       setStatus(id, "Dikirim");
-      addNotif("🛵", "Pesanan sedang diantarkan", "Pesanan #" + id + " sedang menuju alamat Anda.");
+      addNotif(
+        "🛵",
+        "Pesanan sedang diantarkan",
+        "Pesanan #" + id + " sedang menuju alamat Anda.",
+      );
     }, NSTEP * 2);
     setTimeout(function () {
       setStatus(id, "Selesai");
-      addNotif("🎉", "Pesanan selesai", "Pesanan #" + id + " sudah sampai. Selamat menikmati!");
+      addNotif(
+        "🎉",
+        "Pesanan selesai",
+        "Pesanan #" + id + " sudah sampai. Selamat menikmati!",
+      );
     }, NSTEP * 3);
   } else {
     setTimeout(function () {
       setStatus(id, "Selesai");
-      addNotif("🎉", "Pesanan selesai", "Pesanan #" + id + " sudah siap diambil. Selamat menikmati!");
+      addNotif(
+        "🎉",
+        "Pesanan selesai",
+        "Pesanan #" + id + " sudah siap diambil. Selamat menikmati!",
+      );
     }, NSTEP * 2);
   }
 }
@@ -665,3 +719,24 @@ function updateStatus() {
 }
 updateStatus();
 setInterval(updateStatus, 60000);
+
+(function () {
+  var r = document.documentElement,
+    f = 0,
+    x = 0,
+    y = 0;
+  window.addEventListener(
+    "pointermove",
+    function (e) {
+      x = e.clientX;
+      y = e.clientY;
+      if (!f)
+        f = requestAnimationFrame(function () {
+          r.style.setProperty("--mx", x + "px");
+          r.style.setProperty("--my", y + "px");
+          f = 0;
+        });
+    },
+    { passive: true },
+  );
+})();
